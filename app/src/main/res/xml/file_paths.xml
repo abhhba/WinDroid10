@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="recordings" path="recordings/" />
+    <!-- File Explorer opens files anywhere on internal storage or an SD card. -->
+    <external-path name="external" path="." />
+    <root-path name="root" path="/" />
+</paths>

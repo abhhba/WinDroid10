@@ -305,6 +305,29 @@ class ScreenshotTest {
         render(a.findViewById(android.R.id.content), "dialer")
     }
 
+    @Test fun files() {
+        val a = Robolectric.buildActivity(FilesActivity::class.java).setup().get()
+        idle()
+        render(a.findViewById(android.R.id.content), "files")
+    }
+
+    @Test fun startSettings() {
+        val a = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        idle()
+        render(a.findViewById(android.R.id.content), "start_settings")
+    }
+
+    private fun browserOverlay(method: String, name: String) {
+        val a = Robolectric.buildActivity(BrowserActivity::class.java).setup().get()
+        idle()
+        BrowserActivity::class.java.getDeclaredMethod(method).apply { isAccessible = true }.invoke(a)
+        idle()
+        render(a.findViewById(android.R.id.content), name)
+    }
+
+    @Test fun browserMenu() = browserOverlay("toggleMenu", "browser_menu")
+    @Test fun browserTabs() = browserOverlay("showTabs", "browser_tabs")
+
     @Test fun browser() {
         val a = Robolectric.buildActivity(BrowserActivity::class.java).setup().get()
         idle()

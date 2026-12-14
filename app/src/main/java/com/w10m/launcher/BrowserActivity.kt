@@ -69,8 +69,8 @@ class BrowserActivity : Activity() {
 
     private class Site(val title: String, val url: String)
     private val engines = linkedMapOf(
-        "bing" to ("必应 Bing" to "https://www.bing.com/search?q="),
-        "baidu" to ("百度" to "https://www.baidu.com/s?wd="),
+        "bing" to ("Bing" to "https://www.bing.com/search?q="),
+        "baidu" to ("Baidu" to "https://www.baidu.com/s?wd="),
         "google" to ("Google" to "https://www.google.com/search?q="),
     )
 

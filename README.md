@@ -1,10 +1,10 @@
 # WinDroid 10
 
-**Windows 10 Mobile–style launcher for Android · 把 Windows 10 Mobile 的磁贴桌面带到 Android**
+**A Windows 10 Mobile–style launcher for Android**
 
-[**下载 APK · Download for Android 8.0+**](https://github.com/abhhba/WinDroid10/releases/download/v1.0-preview.1/WinDroid10-1.0-preview.1.apk) · [Release notes](https://github.com/abhhba/WinDroid10/releases/tag/v1.0-preview.1)
+[**Download APK for Android 8.0+**](https://github.com/abhhba/WinDroid10/releases/download/v1.0-preview.2/WinDroid10-1.0-preview.2.apk) · [Release notes](https://github.com/abhhba/WinDroid10/releases/tag/v1.0-preview.2)
 
-Debug-signed preview · 调试签名预览版，尚未真机验证。
+Debug-signed preview. Physical device testing is still needed.
 
 Pin your apps, resize live tiles, and let one wallpaper flow across the entire Start screen. Swipe left to find an app by name or jump to a letter.
 
@@ -14,60 +14,58 @@ Pin your apps, resize live tiles, and let one wallpaper flow across the entire S
   <img src="docs/app_list.png" width="30%" alt="All apps with alphabetic navigation">
 </p>
 
-*Previews rendered with sample data using Robolectric. Physical device testing is still needed.*
+## Component gallery
 
-## Component gallery · 组件预览
+Select an image to see it at full size. These previews use sample data rendered with Robolectric.
 
-点击图片查看原图。以下为示例数据离屏渲染，文件管理展示首次授权界面。
+### Browser
 
-### Browser · 浏览器
-
-起始页 | 浏览器菜单 | 标签页概览
+Start page | Browser menu | Tabs
 :---: | :---: | :---:
-[![起始页](docs/browser.png)](docs/browser.png) | [![浏览器菜单](docs/browser_menu.png)](docs/browser_menu.png) | [![标签页概览](docs/browser_tabs.png)](docs/browser_tabs.png)
+[![Start page](docs/browser.png)](docs/browser.png) | [![Browser menu](docs/browser_menu.png)](docs/browser_menu.png) | [![Tabs](docs/browser_tabs.png)](docs/browser_tabs.png)
 
-### Calls & messages · 通信
+### Calls & messages
 
-拨号键盘 | 短信列表 | 会话详情
+Dial pad | Messages | Conversation
 :---: | :---: | :---:
-[![拨号键盘](docs/dialer.png)](docs/dialer.png) | [![短信列表](docs/messaging_list.png)](docs/messaging_list.png) | [![会话详情](docs/messaging_thread.png)](docs/messaging_thread.png)
+[![Dial pad](docs/dialer.png)](docs/dialer.png) | [![Messages](docs/messaging_list.png)](docs/messaging_list.png) | [![Conversation](docs/messaging_thread.png)](docs/messaging_thread.png)
 
-### Everyday tools · 日常工具
+### Everyday tools
 
-联系人 | 月历 | 标准计算器
+Contacts | Calendar | Calculator
 :---: | :---: | :---:
-[![联系人](docs/people.png)](docs/people.png) | [![月历](docs/calendar.png)](docs/calendar.png) | [![标准计算器](docs/calculator.png)](docs/calculator.png)
+[![Contacts](docs/people.png)](docs/people.png) | [![Calendar](docs/calendar.png)](docs/calendar.png) | [![Calculator](docs/calculator.png)](docs/calculator.png)
 
-### Music & recording · 音乐与录音
+### Music & recording
 
-音乐库 | 录音机 | 相册分组（占位缩略图）
+Music library | Voice recorder | Photos (placeholder images)
 :---: | :---: | :---:
-[![音乐库](docs/music.png)](docs/music.png) | [![录音机](docs/recorder.png)](docs/recorder.png) | [![相册分组（占位缩略图）](docs/photos.png)](docs/photos.png)
+[![Music library](docs/music.png)](docs/music.png) | [![Voice recorder](docs/recorder.png)](docs/recorder.png) | [![Photos (placeholder images)](docs/photos.png)](docs/photos.png)
 
-### Clock · 时钟
+### Clock
 
-闹钟 | 世界时钟 | 计时器 | 秒表
+Alarms | World clock | Timer | Stopwatch
 :---: | :---: | :---: | :---:
-[![闹钟](docs/clock_alarms.png)](docs/clock_alarms.png) | [![世界时钟](docs/clock_world.png)](docs/clock_world.png) | [![计时器](docs/clock_timer.png)](docs/clock_timer.png) | [![秒表](docs/clock_stopwatch.png)](docs/clock_stopwatch.png)
+[![Alarms](docs/clock_alarms.png)](docs/clock_alarms.png) | [![World clock](docs/clock_world.png)](docs/clock_world.png) | [![Timer](docs/clock_timer.png)](docs/clock_timer.png) | [![Stopwatch](docs/clock_stopwatch.png)](docs/clock_stopwatch.png)
 
-### Personalization · 个性化
+### Personalization
 
-动态磁贴 | 浅色主题 | 八列布局
+Live tiles | Light theme | Eight columns
 :---: | :---: | :---:
-[![动态磁贴](docs/start_live.png)](docs/start_live.png) | [![浅色主题](docs/start_light.png)](docs/start_light.png) | [![八列布局](docs/start_8col.png)](docs/start_8col.png)
+[![Live tiles](docs/start_live.png)](docs/start_live.png) | [![Light theme](docs/start_light.png)](docs/start_light.png) | [![Eight columns](docs/start_8col.png)](docs/start_8col.png)
 
-### System · 系统界面
+### System
 
-操作中心 | 设置首页 | 开始屏幕设置 | 文件访问授权
+Action center | Settings | Start settings | File access prompt
 :---: | :---: | :---: | :---:
-[![操作中心](docs/action_center.png)](docs/action_center.png) | [![设置首页](docs/settings.png)](docs/settings.png) | [![开始屏幕设置](docs/start_settings.png)](docs/start_settings.png) | [![文件访问授权](docs/files.png)](docs/files.png)
+[![Action center](docs/action_center.png)](docs/action_center.png) | [![Settings](docs/settings.png)](docs/settings.png) | [![Start settings](docs/start_settings.png)](docs/start_settings.png) | [![File access prompt](docs/files.png)](docs/files.png)
 
-## 从这里开始
+## Getting started
 
-- **固定应用**　向左滑到所有应用，长按应用并选择固定到开始屏幕。
-- **整理磁贴**　长按磁贴拖动排序，用角落按钮切换小、中、宽三种尺寸或取消固定。
-- **设置壁纸**　长按开始屏幕空白处进入设置。可让整张壁纸横跨磁贴，也可以把它放在磁贴背后。
-- **切换桌面**　在 Android 的默认应用设置中选择 WinDroid 10。要恢复原桌面，在同一位置切回即可。
+- **Pin an app.** Swipe left, press and hold an app, then select Pin to Start.
+- **Arrange tiles.** Press and hold a tile to drag it. Use the corner buttons to resize or unpin it.
+- **Set a wallpaper.** Press and hold an empty area on Start. Choose a picture to span the tiles or sit behind them.
+- **Switch launchers.** Choose WinDroid 10 as your default Home app in Android settings. Select your previous launcher there to switch back.
 
 ## Build and test
 

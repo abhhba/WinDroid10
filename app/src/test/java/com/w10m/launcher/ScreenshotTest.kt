@@ -27,7 +27,7 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w360dp-h640dp-xxhdpi")
+@Config(sdk = [34], qualifiers = "en-rUS-w360dp-h640dp-xxhdpi")
 class ScreenshotTest {
 
     private val out = File(System.getProperty("user.dir"), "build/screens").apply { mkdirs() }
@@ -45,30 +45,30 @@ class ScreenshotTest {
             IconPack.forApp(a, pkg, cls))
 
     private fun sampleApps(a: Activity) = listOf(
-        app(a, a.packageName, "x.DialerActivity", "电话"),
-        app(a, "com.android.contacts", "c", "人脉"),
-        app(a, "com.android.mms", "c", "消息"),
-        app(a, a.packageName, "x.BrowserActivity", "浏览器"),
-        app(a, "com.android.camera", "c", "相机"),
-        app(a, "com.android.settings", "c", "设置"),
-        app(a, "com.android.gallery3d", "c", "照片"),
-        app(a, "com.tencent.mm", "c", "微信"),
-        app(a, "com.eg.android.AlipayGphone", "c", "支付宝"),
-        app(a, "com.android.deskclock", "c", "闹钟和时钟"),
-        app(a, "com.android.calculator2", "c", "计算器"),
-        app(a, "com.jingdong.app.mall", "c", "京东"),
-        app(a, "com.android.email", "c", "邮件"),
-        app(a, "tv.danmaku.bili", "c", "哔哩哔哩"),
-        app(a, "com.netease.cloudmusic", "c", "网易云音乐"),
-        app(a, "com.sina.weibo", "c", "微博"),
+        app(a, a.packageName, "x.DialerActivity", "Phone"),
+        app(a, "com.android.contacts", "c", "People"),
+        app(a, "com.android.mms", "c", "Messaging"),
+        app(a, a.packageName, "x.BrowserActivity", "Browser"),
+        app(a, "com.android.camera", "c", "Camera"),
+        app(a, "com.android.settings", "c", "Settings"),
+        app(a, "com.android.gallery3d", "c", "Photos"),
+        app(a, "com.tencent.mm", "c", "WeChat"),
+        app(a, "com.eg.android.AlipayGphone", "c", "Alipay"),
+        app(a, "com.android.deskclock", "c", "Alarms & Clock"),
+        app(a, "com.android.calculator2", "c", "Calculator"),
+        app(a, "com.jingdong.app.mall", "c", "JD"),
+        app(a, "com.android.email", "c", "Mail"),
+        app(a, "tv.danmaku.bili", "c", "Bilibili"),
+        app(a, "com.netease.cloudmusic", "c", "NetEase Music"),
+        app(a, "com.sina.weibo", "c", "Weibo"),
         app(a, "com.spotify.music", "c", "Spotify"),
         app(a, "com.whatsapp", "c", "WhatsApp"),
         app(a, "org.telegram.messenger", "c", "Telegram"),
-        app(a, "com.autonavi.minimap", "c", "高德地图"),
-        app(a, "com.android.vending", "c", "Play 商店"),
-        app(a, "com.xingin.xhs", "c", "小红书"),
-        app(a, "com.zhihu.android", "c", "知乎"),
-        app(a, "com.ss.android.ugc.aweme", "c", "抖音"),
+        app(a, "com.autonavi.minimap", "c", "Amap"),
+        app(a, "com.android.vending", "c", "Play Store"),
+        app(a, "com.xingin.xhs", "c", "RedNote"),
+        app(a, "com.zhihu.android", "c", "Zhihu"),
+        app(a, "com.ss.android.ugc.aweme", "c", "Douyin"),
     )
 
     private fun startScreen(name: String, columns: Int, edit: Boolean = false, accent: Int = Metro.DEFAULT_ACCENT,
@@ -98,17 +98,17 @@ class ScreenshotTest {
         idle()
         if (live) {
             // Messaging and WeChat tiles slide to their notification face.
-            tiles[2].note = Note("李雷", "晚上七点老地方见，别忘了带上相机。", 0)
-            tiles[8].note = Note("家庭群", "妈妈: 周末回家吃饭吗？", 0); tiles[8].badge = 2
+            tiles[2].note = Note("Alex", "See you at seven. Bring your camera!", 0)
+            tiles[8].note = Note("Family", "Mom: Dinner this weekend?", 0); tiles[8].badge = 2
             tiles[2].advance(); tiles[8].advance(); idle()
         }
         if (edit) { grid.enterEdit(tiles[1]); idle() }
         if (center) {
             BadgeService.connected = true
             BadgeService.all = listOf(
-                Note("李雷", "晚上七点老地方见，别忘了带上相机。", System.currentTimeMillis(), "k1", "com.android.mms"),
-                Note("家庭群", "妈妈: 周末回家吃饭吗？", System.currentTimeMillis(), "k2", "com.tencent.mm"),
-                Note("系统更新", "新版本已下载完成，点按以安装。", System.currentTimeMillis(), "k3", "com.android.settings"),
+                Note("Alex", "See you at seven. Bring your camera!", System.currentTimeMillis(), "k1", "com.android.mms"),
+                Note("Family", "Mom: Dinner this weekend?", System.currentTimeMillis(), "k2", "com.tencent.mm"),
+                Note("System update", "Your update is ready to install.", System.currentTimeMillis(), "k3", "com.android.settings"),
             )
             shell.center!!.setInsets(a.dpi(24f), a.dpi(NavBar.HEIGHT))
             shell.center!!.open(); idle()
@@ -131,11 +131,11 @@ class ScreenshotTest {
         val cursor = org.robolectric.fakes.RoboCursor().apply {
             setColumnNames(listOf("thread_id", "address", "body", "date", "type", "read"))
             setResults(arrayOf(
-                arrayOf<Any>(1L, "13800138000", "好的，那就周六上午十点，在地铁站 B 口见。", now - 60_000, 1, 0),
-                arrayOf<Any>(1L, "13800138000", "周六上午可以吗？我十点以后都有空。", now - 120_000, 2, 1),
-                arrayOf<Any>(1L, "13800138000", "这周末要不要一起去爬山？", now - 300_000, 1, 1),
-                arrayOf<Any>(2L, "10086", "您本月已使用流量 12.5GB，剩余 7.5GB。", now - 3_600_000, 1, 1),
-                arrayOf<Any>(3L, "95588", "您尾号 1234 的账户收入 5,000.00 元。", now - 86_400_000, 1, 1),
+                arrayOf<Any>(1L, "2025550142", "Great! Meet me at the station at 10 on Saturday.", now - 60_000, 1, 0),
+                arrayOf<Any>(1L, "2025550142", "Saturday morning? I'm free after 10.", now - 120_000, 2, 1),
+                arrayOf<Any>(1L, "2025550142", "Want to go hiking this weekend?", now - 300_000, 1, 1),
+                arrayOf<Any>(2L, "2025550163", "You have used 12.5 GB. You have 7.5 GB left.", now - 3_600_000, 1, 1),
+                arrayOf<Any>(3L, "2025550176", "Your deposit of $50.00 has cleared.", now - 86_400_000, 1, 1),
             ))
         }
         shadowOf(app.contentResolver).setCursor(android.net.Uri.parse("content://sms"), cursor)
@@ -185,7 +185,7 @@ class ScreenshotTest {
         shadowOf(app).grantPermissions(android.Manifest.permission.READ_CONTACTS)
         val cursor = org.robolectric.fakes.RoboCursor().apply {
             setColumnNames(listOf("_id", "display_name", "photo_thumb_uri"))
-            setResults(listOf("Alice Chen", "陈晨", "Bob Miller", "韩梅梅", "李雷", "刘洋", "Mom", "王芳", "张伟", "赵敏")
+            setResults(listOf("Alice Chen", "Chris Lee", "Bob Miller", "Hannah Moore", "Alex", "Olivia Green", "Mom", "Rachel Adams", "Sam Taylor", "Zoe Hill")
                 .mapIndexed { i, n -> arrayOf<Any?>(i.toLong(), n, null) }.toTypedArray())
         }
         shadowOf(app.contentResolver).setCursor(android.provider.ContactsContract.Contacts.CONTENT_URI, cursor)
@@ -206,11 +206,11 @@ class ScreenshotTest {
         val cursor = org.robolectric.fakes.RoboCursor().apply {
             setColumnNames(listOf("_id", "title", "artist", "album", "album_id", "duration"))
             setResults(arrayOf(
-                arrayOf<Any>(1L, "晴天", "周杰伦", "叶惠美", 1L, 269_000L),
-                arrayOf<Any>(2L, "稻香", "周杰伦", "魔杰座", 2L, 223_000L),
+                arrayOf<Any>(1L, "Sunny Day", "Jay Chou", "Ye Hui Mei", 1L, 269_000L),
+                arrayOf<Any>(2L, "Rice Fields", "Jay Chou", "Capricorn", 2L, 223_000L),
                 arrayOf<Any>(3L, "Viva La Vida", "Coldplay", "Viva La Vida", 3L, 242_000L),
                 arrayOf<Any>(4L, "Yellow", "Coldplay", "Parachutes", 4L, 266_000L),
-                arrayOf<Any>(5L, "后来", "刘若英", "我等你", 5L, 341_000L),
+                arrayOf<Any>(5L, "Later", "Rene Liu", "Waiting for You", 5L, 341_000L),
                 arrayOf<Any>(6L, "Shape of You", "Ed Sheeran", "÷", 6L, 233_000L),
             ))
         }
@@ -237,9 +237,9 @@ class ScreenshotTest {
 
     @Test fun clockAlarms() = clockTab(0, "clock_alarms") { c ->
         c.getSharedPreferences("w10m_alarms", 0).edit().putString("list", org.json.JSONArray().apply {
-            put(Alarm(1, 6, 30, "起床", 0b0111110, true).toJson())
+            put(Alarm(1, 6, 30, "Wake up", 0b0111110, true).toJson())
             put(Alarm(2, 8, 0, "", 0b1000001, false).toJson())
-            put(Alarm(3, 22, 45, "吃药", 0b1111111, true).toJson())
+            put(Alarm(3, 22, 45, "Take medicine", 0b1111111, true).toJson())
         }.toString()).commit()
     }
     @Test fun clockWorld() = clockTab(1, "clock_world") { c ->
